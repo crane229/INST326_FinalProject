@@ -27,7 +27,7 @@ class Portfolio:
         """Calculate the total value of the portfolio."""
 
         stock_value = 0
-
+        
         for symbol, quantity in self.holdings.items():
             stock_value += quantity * prices[symbol]
 
