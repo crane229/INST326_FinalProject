@@ -21,13 +21,13 @@ class Stock:
 
 def manage_stock_list(stock_list):
   """Organizes stocks into a dictionary using their ticker symbols."""
-  stock ={}
+  stocks ={}
   for stock in stock_list:
     stocks[stock.ticker] = stock
   return stocks
 
 def update_stock_information(stocks, ticker, new_sector=None, new_volatility=None):
-  """Updates a stock's sector of volatility using its ticker symbol."""
+  """Updates a stock's sector or volatility using its ticker symbol."""
   if ticker not in stocks:
     return False
   stock = stocks[ticker]
