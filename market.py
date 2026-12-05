@@ -36,3 +36,13 @@ def update_stock_information(stocks, ticker, new_sector=None, new_volatility=Non
   if new_volatility is not None:
     stock.volatility = new_volatility
   return True
+
+def filter_stocks(stocks, sector=None, max_price=None, max_volatility=None):
+  """Filters available stocks based on sector, price, and volatility."""
+  filtered_stocks = [
+    stock for stock in stocks.values()
+    if (sector is None or stock.sector.lower() == sector.lower())
+    and (max_price is None or stock.price <= max_price)
+    and (max_volatility is None or stock.volatility <= max_volatility)
+  ]
+  return filtered_stocks
