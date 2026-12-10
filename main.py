@@ -62,7 +62,7 @@ def main():
         print("Sorry, that stock is not available.")
     for stock in stocks.values():
       stock.update_price(rumors)
-    print("\nResults:")
+    print("\n========== Results: ==========")
     for rumor in rumors:
       print(f"{'TRUE' if rumor.reveal() else 'FALSE'}: {rumor.headline}")
     whale = unusual.whale_behavior(stocks)
@@ -90,13 +90,14 @@ def main():
   buy_and_hold_pct = (buy_and_hold - player.initial_cash) / player.initial_cash * 100
   profit, pct = player.calculate_profit_loss()
   
-  print(f"\nGame over! You finished with ${player.analyze_portfolio():.2f} ({pct:.1f}%).")
+  print("\n========== Game over! ==========")
+  print(f"You finished with ${player.analyze_portfolio():.2f} ({pct:.1f}%).")
   print(f"Buy and hold finished with ${buy_and_hold:.2f} ({buy_and_hold_pct:.1f}%).")
   
   if pct > buy_and_hold_pct:
-    print("You beat the market!")
+    print("\n========== You beat the market! ==========\n")
   else:
-    print("The market beat you.")
+    print("\n========== The market beat you! ==========\n")
 
 if __name__ == "__main__":
   main()

@@ -59,7 +59,7 @@ class UnusualEvents:
         dollar_change = round(stock.price * percent_change, 2)
 
         claim = (
-            f"skyrocketing demanf for {ticker}"
+            f"skyrocketing demand for {ticker}"
             if bullish_post
             else f"major product issues at {ticker}"
         )
