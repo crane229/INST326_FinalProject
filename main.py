@@ -44,13 +44,8 @@ def main():
       print(f"{ticker}: {quantity} shares")
   else:
     print("You dont own any stocks yet.")
-      
-  prices = {
-    ticker: stock.price 
-    for ticker, stock in stocks.items()
-  }
   
-  net_worth = player.analyze_portfolio(prices)
+  net_worth = player.analyze_portfolio()
   print(f"Your total portfolio value: ${net_worth:.2f}")
 
 if __name__ == "__main__":
