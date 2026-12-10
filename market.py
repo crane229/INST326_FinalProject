@@ -1,4 +1,3 @@
-import
 class Stock:
   """Represents a stock that can be bought on the market"""
   
