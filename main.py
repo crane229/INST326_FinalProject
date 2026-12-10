@@ -24,8 +24,7 @@ def main():
     try:
       quantity = int(input("How many shares would you like to buy? "))
       successful_purchase = player.buy_stock(
-        ticker,
-        stocks[ticker].price,
+        stocks[ticker],
         quantity
       )
       if successful_purchase:
