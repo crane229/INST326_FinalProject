@@ -15,8 +15,11 @@ class Stock:
     self.sector = sector
     self.price_history = [price]
 
-  def update_price(self, change):
-    self.price += (1 + change)
+  def update_price(self, event:MarketEvent):
+    self.price = random.uniform(1 - self.volatility, 1 + self.volatility)
+    if self.sector == event.sector:
+      self.price *= (1 + event.impact)
+      
     self.price_history.append(self.price)
 
 def manage_stock_list(stock_list):
