@@ -18,11 +18,15 @@ class Stock:
     self.sector = sector
     self.price_history = [price]
 
-  def update_price(self, event:MarketEvent):
-    self.price = random.uniform(1 - self.volatility, 1 + self.volatility)
-    if self.sector == event.sector:
-      self.price *= (1 + event.impact)
-      
+  def update_price(self, events: list[MarketEvent]):
+    """
+    Moves the price by random volatility plus every event related to this stock's sector.
+    """
+    change = random.uniform(-self.volatility, self.volatility)
+    for event in events:
+      if event.sector == self.sector:
+        change += event.move()
+    self.price = max(0.01, self.price * (1 + change))
     self.price_history.append(self.price)
 
 def manage_stock_list(stock_list):

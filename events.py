@@ -1,3 +1,15 @@
+import random
+
+SOURCES = [
+    ("Wall Street Bets", 0.25, 0.20, 0.30),
+    ("Twitter", 0.35, 0.10, 0.24),
+    ("Trading Blog", 0.55, 0.10, 0.20),
+    ("Newsletter", 0.70, 0.10, 0.16),
+    ("Bloomberg", 0.85, 0.10, 0.12),
+]
+
+SECTORS = ["Tech", "Health", "Energy", "Finance", "Consumer Goods"] 
+
 class MarketEvent:
     """
     Represents a market event that can be revealed.
@@ -39,3 +51,21 @@ class MarketEvent:
             Whether the market event is true or false.
         """
         return self.is_true
+
+    def move(self):
+        """
+        Returns the amount of movement claimed by the event if it is true. 60% of it the other way if false.
+        """
+        return self.impact if self.is_true else -self.impact * 0.6
+
+def make_rumor():
+    """
+    Generate a rumor about a random sector from a random source.
+    """
+    source, reliability, low, high = random.choice(SOURCES)
+    sector = random.choice(SECTORS)
+    impact = random.uniform(low, high) * random.choice([1, -1])
+    verb = "rally" if impact > 0 else "fall"
+    headline = f"{source} (right {reliability:.0%} of the time) says {sector} stocks will {verb} {abs(impact):.0%}"
+
+    return MarketEvent(headline, sector, impact, random.random() < reliability)
