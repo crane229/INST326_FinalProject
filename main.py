@@ -18,6 +18,9 @@ def main():
   stocks= manage_stock_list(stock_list)
   player= Portfolio()
   unusual = UnusualEvents()
+  start_prices = {}
+  for ticker, stock in stocks.items():
+    start_prices[ticker] = stock.price
   print ("Welcome to the Stock Market Simulator")
  
   for session in range(1, 11):
@@ -37,7 +40,7 @@ def main():
     print(f"\nYour cash: ${player.cash:.2f}")
     while True:
       action = input("\nBuy, sell, or hold? ").lower()
-      if action == "hold":
+      if action not in ("buy", "sell"):
         break
       ticker = input(f"\nWhich stock would you like to {action}? ").upper()
       
@@ -78,6 +81,22 @@ def main():
     
     net_worth = player.analyze_portfolio()
     print(f"Your total portfolio value: ${net_worth:.2f}")
+  
+  buy_and_hold = 0
+  
+  for ticker, stock in stocks.items():
+    shares = player.initial_cash / len(stocks) / start_prices[ticker]
+    buy_and_hold += shares * stock.price
+  buy_and_hold_pct = (buy_and_hold - player.initial_cash) / player.initial_cash * 100
+  profit, pct = player.calculate_profit_loss()
+  
+  print(f"\nGame over! You finished with ${player.analyze_portfolio():.2f} ({pct:.1f}%).")
+  print(f"Buy and hold finished with ${buy_and_hold:.2f} ({buy_and_hold_pct:.1f}%).")
+  
+  if pct > buy_and_hold_pct:
+    print("You beat the market!")
+  else:
+    print("The market beat you.")
 
 if __name__ == "__main__":
   main()
