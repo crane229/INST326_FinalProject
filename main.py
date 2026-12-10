@@ -1,5 +1,5 @@
-from Market import Stock, manage_stock_list
-from Portfolio import Portfolio
+from market import Stock, manage_stock_list
+from portfolio import Portfolio
 
 def main():
   """Starts the stock market simulation game."""
