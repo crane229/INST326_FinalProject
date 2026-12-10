@@ -1,3 +1,5 @@
+from market import Stock
+
 class Portfolio:
     """Represents a player's investment portfolio."""
 
@@ -5,30 +7,30 @@ class Portfolio:
         self.cash = cash
         self.holdings = {}
 
-    def buy_stock(self, symbol, price, quantity):
+    def buy_stock(self, stock:Stock, quantity:int):
         """Purchase stocks if sufficient cash is available."""
 
-        if price <= 0 or quantity <= 0:
+        if quantity <= 0:
             return False
 
-        total_cost = price * quantity
+        total_cost = stock.price * quantity
 
         if total_cost > self.cash:
             return False
 
         self.cash -= total_cost
-        self.holdings[symbol] = (
-            self.holdings.get(symbol, 0) + quantity
+        self.holdings[stock.ticker] = (
+            self.holdings.get(stock.ticker, 0) + quantity
         )
 
         return True
 
-    def analyze_portfolio(self, prices):
+    def analyze_portfolio(self):
         """Calculate the total value of the portfolio."""
 
-        stock_value = 0
+        stock_value = 0.0
 
-        for symbol, quantity in self.holdings.items():
-            stock_value += quantity * prices[symbol]
+        for stock, quantity in self.holdings.items():
+            stock_value += quantity * stock.price
 
         return self.cash + stock_value
