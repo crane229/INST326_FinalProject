@@ -40,7 +40,7 @@ def main():
   print(f"Remaining cash: ${player.cash:.2f}")
 
   if player.holdings:
-    for ticker, quantity in player.holdings.items():
+    for stock, quantity in player.holdings.items():
       print(f"{ticker}: {quantity} shares")
   else:
     print("You dont own any stocks yet.")
