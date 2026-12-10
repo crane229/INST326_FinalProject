@@ -16,7 +16,8 @@ class Stock:
     self.price_history = [price]
 
   def update_price(self, change):
-    self.price += change #temporary
+    self.price += (1 + change)
+    self.price_history.append(self.price)
 
 def manage_stock_list(stock_list):
   """Organizes stocks into a dictionary using their ticker symbols."""
