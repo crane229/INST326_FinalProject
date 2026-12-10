@@ -64,7 +64,7 @@ class UnusualEvents:
             else f"major product issues at {ticker}"
         )
         headline = f"Influencer post goes viral claiming {claim}!"
-        event = MarketEvent(headline, is_true)
+        event = MarketEvent(headline, stock.sector, percent_change, is_true)
 
         return {
             "event": event,

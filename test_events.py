@@ -4,8 +4,8 @@ def test_market_event():
     """
     Test the market event.
     """
-    true_event = MarketEvent("The sky is blue", True)
-    false_event = MarketEvent("The sky is red", False)
+    true_event = MarketEvent("The sky is blue", "Tech", 0.1, True)
+    false_event = MarketEvent("The sky is red", "Tech", 0.1, False)
 
     # Testing reveal method
     assert true_event.reveal() == True

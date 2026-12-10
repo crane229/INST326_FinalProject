@@ -17,6 +17,20 @@ class MarketEvent:
         self._sector = sector
         self._impact = impact
 
+    @property
+    def sector(self):
+        """
+        Returns the sector of the market event.
+        """
+        return self._sector
+    
+    @property
+    def impact(self):
+        """
+        Returns the impact of the market event.
+        """
+        return self._impact
+    
     def reveal(self):
         """
         Reveals the market event.
