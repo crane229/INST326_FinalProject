@@ -1,52 +1,83 @@
+import random
 from market import Stock, manage_stock_list
 from portfolio import Portfolio
+from events import make_rumor
+from unusual_events import UnusualEvents
 
 def main():
   """Starts the stock market simulation game."""
   stock_list = [
-    Stock("AAPL", 150, 0.15, "Technology"),
-    Stock("MSFT", 100, 0.2, "Technology"),
-    Stock("AMZN", 125, 0.25, "Retail")
+    Stock("NVDA", 138.40, 0.12, "Tech"),
+    Stock("ORCL", 172.15, 0.06, "Tech"),
+    Stock("MRNA", 41.60, 0.12, "Health"),
+    Stock("EIX", 64.30, 0.04, "Energy"),
+    Stock("HOOD", 47.85, 0.09, "Finance"),
+    Stock("PG", 161.20, 0.03, "Consumer Goods"),
   ]
+
   stocks= manage_stock_list(stock_list)
   player= Portfolio()
+  unusual = UnusualEvents()
   print ("Welcome to the Stock Market Simulator")
  
-  print ("\nAvailable stocks:")
-  for ticker, stock in stocks.items():
-    print(f"{ticker}: ${stock.price:.2f}")
+  for session in range(1, 11):
+    print(f"\nSession {session} of 10")
 
-  print(f"\nYour starting cash: ${player.cash:.2f}")
-  ticker = input("\nWhich stock would you like to buy? ").upper()
-  
-  if ticker in stocks:
-    print(f"You selected {ticker} at ${stocks[ticker].price:.2f} per share.")
-    try:
-      quantity = int(input("How many shares would you like to buy? "))
-      successful_purchase = player.buy_stock(
-        stocks[ticker],
-        quantity
-      )
-      if successful_purchase:
-        print(f"\nPurchase successful You bought {quantity} shares of {ticker}.")
+    print ("\nAvailable stocks:")
+    for ticker, stock in stocks.items():
+      print(f"{ticker}: ${stock.price:.2f}")
+    rumors = [make_rumor(), make_rumor(), make_rumor()]
+    post = unusual.influencer_post_event(stocks)
+    if post:
+      rumors.append(post["event"])
+    print("\nRumors:")
+    for rumor in rumors:
+      print(rumor.headline)
+
+    print(f"\nYour cash: ${player.cash:.2f}")
+    while True:
+      action = input("\nBuy, sell, or hold? ").lower()
+      if action == "hold":
+        break
+      ticker = input(f"\nWhich stock would you like to {action}? ").upper()
+      
+      if ticker in stocks:
+        print(f"You selected {ticker} at ${stocks[ticker].price:.2f} per share.")
+        try:
+          quantity = int(input(f"How many shares would you like to {action}? "))
+          if action == "buy":
+            successful_trade = player.buy_stock(stocks[ticker], quantity)
+          else:
+            successful_trade = player.sell_stock(stocks[ticker], quantity)
+          if successful_trade:
+            print(f"\nTrade successful: {action} {quantity} shares of {ticker}.")
+          else:
+            print("\nTrade failed. Check your cash and quantity.")
+        except ValueError:
+          print("\nInvalid quantity. Please enter a whole number.")
       else:
-        print("\nPurchase failed. Check your cash and quantity.")
-    except ValueError:
-      print("\nInvalid quantity. Please enter a whole number.")
-  else:
-    print("Sorry, that stock is not available.")
-    
-  print("\nYour updated portfolio:")
-  print(f"Remaining cash: ${player.cash:.2f}")
+        print("Sorry, that stock is not available.")
+    for stock in stocks.values():
+      stock.update_price(rumors)
+    print("\nResults:")
+    for rumor in rumors:
+      print(f"{'TRUE' if rumor.reveal() else 'FALSE'}: {rumor.headline}")
+    whale = unusual.whale_behavior(stocks)
+    if whale:
+      stocks[whale["ticker"]].price *= 1 + whale["percent_change"]
+      print(whale["headline"])
+      
+    print("\nYour updated portfolio:")
+    print(f"Remaining cash: ${player.cash:.2f}")
 
-  if player.holdings:
-    for stock, quantity in player.holdings.items():
-      print(f"{ticker}: {quantity} shares")
-  else:
-    print("You dont own any stocks yet.")
-  
-  net_worth = player.analyze_portfolio()
-  print(f"Your total portfolio value: ${net_worth:.2f}")
+    if player.holdings:
+      for stock, quantity in player.holdings.items():
+        print(f"{stock.ticker}: {quantity} shares")
+    else:
+      print("You dont own any stocks yet.")
+    
+    net_worth = player.analyze_portfolio()
+    print(f"Your total portfolio value: ${net_worth:.2f}")
 
 if __name__ == "__main__":
   main()
