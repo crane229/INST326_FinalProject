@@ -19,8 +19,8 @@ class Portfolio:
             return False
 
         self.cash -= total_cost
-        self.holdings[stock.ticker] = (
-            self.holdings.get(stock.ticker, 0) + quantity
+        self.holdings[stock] = (
+            self.holdings.get(stock, 0) + quantity
         )
 
         return True
