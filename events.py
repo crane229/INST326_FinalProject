@@ -72,8 +72,20 @@ def make_rumor():
 
 
 class Insider:
-    """Represents an insider who offers confridential market information."""
+    """
+    Represents an insider who offers confridential market information.
+    """
     def__init__(self, offer_chance = 0.20, catch_chance = 0.15):
         self.offer_chance = offer_chance
         self.catch_chance = catch_chance
         self.event = None
+
+    def offer(self, events):
+        """ 
+        Randomly determines where to offer insider information.
+        """
+        if not events or random.random() >= self.offer_chance:
+            self.event = None
+            return False
+        self.event = random.choice(events)
+        return True
