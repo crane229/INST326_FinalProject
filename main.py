@@ -5,7 +5,10 @@ from events import make_rumor, Insider
 from unusual_events import UnusualEvents
 
 def main():
-  """Starts the stock market simulation game."""
+  """
+  Runs the stock market simulation by setting up the game, managing trading sessions, and displaying the final results
+  Author Kaylah Jeter and Lavindeep Dhillon
+  """
   stock_list = [
     Stock("NVDA", 138.40, 0.12, "Tech"),
     Stock("ORCL", 172.15, 0.06, "Tech"),
