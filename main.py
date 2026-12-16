@@ -89,9 +89,7 @@ def main():
     print("\n========== Results: ==========")
     for event in market_events:
       print (f"{'TRUE' if event.reveal() else 'FALSE'}: {event.headline}")
-    whale = update_market(stocks, market_events, unusual)
-    if whale:
-      print(whale["headline"])
+    
       
     print("\nYour updated portfolio:")
     print(f"Remaining cash: ${player.cash:.2f}")
