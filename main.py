@@ -1,7 +1,7 @@
 import random
 from market import Stock, manage_stock_list
 from portfolio import Portfolio
-from events import make_rumor
+from events import make_rumor, Insider
 from unusual_events import UnusualEvents
 
 def main():
