@@ -16,3 +16,6 @@ Manages the players cash, stock holdings, transactions, and portfolio value.
 Handles market events, rumors, and insider information.
 ### unusual_events.py
 Handles unusual market activity, including influencer posts and whale behavior.
+### test_events.py
+Contains automated tests for market event, stock purchases, and stock price updates.
+
