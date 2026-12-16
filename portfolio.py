@@ -70,8 +70,9 @@ class Portfolio:
 
         self.transaction_history.append({
             "action": "SELL",
-            "ticker": stoock.ticker,
-            "quantity": stock.price,
+            "ticker": stock.ticker,
+            "quantity": quantity,
+            "price": stock.price,
             "total": total_revenue
         })
 
