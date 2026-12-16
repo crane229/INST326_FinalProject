@@ -7,6 +7,7 @@ class Portfolio:
         self.initial_cash = cash
         self.cash = cash
         self.holdings = {}
+        self.transaction_history = []
 
     def buy_stock(self, stock:Stock, quantity:int):
         """Purchase stocks if sufficient cash is available."""
@@ -24,6 +25,13 @@ class Portfolio:
             self.holdings.get(stock, 0) + quantity
         )
 
+        self.transaction_history.append({
+            "action": "BUY",
+            "ticker": stock.ticker,
+            "quantity": quantity,
+            "price": stock.price,
+            "total": total_cost
+        })
         return True
 
     def sell_stock(self, stock: Stock, quantity: int):
@@ -59,6 +67,13 @@ class Portfolio:
         # Remove the stock if no shares remain.
         if self.holdings[stock] == 0:
             del self.holdings[stock]
+
+        self.transaction_history.append({
+            "action": "SELL",
+            "ticker": stoock.ticker,
+            "quantity": stock.price,
+            "total": total_revenue
+        })
 
         return True
 
