@@ -1,5 +1,5 @@
 import random
-from market import Stock, manage_stock_list
+from market import Stock, manage_stock_list, update_market
 from portfolio import Portfolio
 from events import make_rumor, Insider
 from unusual_events import UnusualEvents
@@ -83,14 +83,14 @@ def main():
           print("\nInvalid quantity. Please enter a whole number.")
       else:
         print("Sorry, that stock is not available.")
-    for stock in stocks.values():
-      stock.update_price(market_events)
+    whale = update_market(stocks, market_events, unusual)
+    if whale:
+      print(whale["headline"])
     print("\n========== Results: ==========")
     for event in market_events:
       print (f"{'TRUE' if event.reveal() else 'FALSE'}: {event.headline}")
-    whale = unusual.whale_behavior(stocks)
+    whale = update_market(stocks, market_events, unusual)
     if whale:
-      stocks[whale["ticker"]].price *= 1 + whale["percent_change"]
       print(whale["headline"])
       
     print("\nYour updated portfolio:")
