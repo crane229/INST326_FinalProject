@@ -18,7 +18,7 @@ def main():
   stocks= manage_stock_list(stock_list)
   player= Portfolio()
   unusual = UnusualEvents()
-  insider = insider()
+  insider = Insider()
   start_prices = {}
   for ticker, stock in stocks.items():
     start_prices[ticker] = stock.price
@@ -36,7 +36,7 @@ def main():
       rumors.append(post["event"])
     secret_event = make_rumor()
     if insider.offer([secret_event]):
-      ptint("\nAn insider is offering you confidential market information")
+      print("\nAn insider is offering you confidential market information")
       choice = input ("Would you like to accept or reject the offer?").lower()
       if choice == "accept":
         accepted = insider.accept()
@@ -44,7 +44,7 @@ def main():
           print("You accepted the insider's offer.")
           print(f"Insider information: {insider.event.headline}")
         else:
-          ptint("You were caught accepting insider information")
+          print("You were caught accepting insider information")
           print("Game over")
           return
       else:
@@ -55,8 +55,6 @@ def main():
     for rumor in rumors:
       print(rumor.headlines)
     print("\nRumors:")
-    for rumor in rumors:
-      print(rumor.headline)
 
     print(f"\nYour cash: ${player.cash:.2f}")
     while True:
@@ -82,12 +80,10 @@ def main():
       else:
         print("Sorry, that stock is not available.")
     for stock in stocks.values():
-      stock.update_price(rumors)
+      stock.update_price(market_events)
     print("\n========== Results: ==========")
     for event in market_events:
       print (f"{'TRUE' if event.reveal() else 'FALSE'}: {event.headline}")
-    for rumor in rumors:
-      print(f"{'TRUE' if rumor.reveal() else 'FALSE'}: {rumor.headline}")
     whale = unusual.whale_behavior(stocks)
     if whale:
       stocks[whale["ticker"]].price *= 1 + whale["percent_change"]
