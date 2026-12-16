@@ -50,7 +50,7 @@ def main():
       else:
         print("You rejected the insider's offer.")
         insider.event = None
-    rumors.append(secret_event)
+    market_events = rumors + [secret_event]
     print("\nRumors:")
     for rumor in rumors:
       print(rumor.headlines)
@@ -84,6 +84,8 @@ def main():
     for stock in stocks.values():
       stock.update_price(rumors)
     print("\n========== Results: ==========")
+    for event in market_events:
+      print (f"{'TRUE' if event.reveal() else 'FALSE'}: {event.headline}")
     for rumor in rumors:
       print(f"{'TRUE' if rumor.reveal() else 'FALSE'}: {rumor.headline}")
     whale = unusual.whale_behavior(stocks)
