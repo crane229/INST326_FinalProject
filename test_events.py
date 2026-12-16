@@ -51,3 +51,14 @@ def test_update_stock_price():
 
     assert 90.00 <= stock.price <= 110.00
     assert stock.price_history[-1] == stock.price
+
+def test_stock_price_boundary():
+    """
+    Tests that a stock price cannot fall below 0.01
+    Author Kaylah Jeter
+    """
+    stock = Stock("NVDA", 0.01, 0.0, "Tech")
+    stock.update_price([])
+
+    assert stock.price == 0.01
+    assert stock.price_history[-1] == 0.01
