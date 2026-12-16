@@ -25,6 +25,7 @@ def main():
   print ("Welcome to the Stock Market Simulator")
  
   for session in range(1, 11):
+    insider.event = None
     print(f"\nSession {session} of 10")
 
     print ("\nAvailable stocks:")
