@@ -74,15 +74,21 @@ def make_rumor():
 class Insider:
     """
     Represents an insider who offers confidential market information.
+    Author Kaylah Jeter
     """
     def __init__(self, offer_chance = 0.20, catch_chance = 0.15):
+        """
+        Allows insider information and a chance to be caught.
+        Author Kaylah Jeter
+        """
         self.offer_chance = offer_chance
         self.catch_chance = catch_chance
         self.event = None
 
     def offer(self, events):
         """ 
-        Randomly determines where to offer insider information.
+        Randomly determines whether to offer insider information.
+        Author Kaylah Jeter
         """
         if not events or random.random() >= self.offer_chance:
             self.event = None
@@ -93,6 +99,7 @@ class Insider:
     def accept(self):
         """
         Determines whether the player gets caught accepting insider information.
+        Author Kaylah Jeter
         """
         if self.event is None:
             return None
