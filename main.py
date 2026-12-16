@@ -54,7 +54,6 @@ def main():
     print("\nRumors:")
     for rumor in rumors:
       print(rumor.headlines)
-    print("\nRumors:")
 
     print(f"\nYour cash: ${player.cash:.2f}")
     while True:
