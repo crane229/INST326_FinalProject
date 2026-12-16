@@ -53,7 +53,7 @@ def main():
     market_events = rumors + [secret_event]
     print("\nRumors:")
     for rumor in rumors:
-      print(rumor.headlines)
+      print(rumor.headline)
 
     print(f"\nYour cash: ${player.cash:.2f}")
     while True:
