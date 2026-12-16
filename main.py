@@ -18,6 +18,7 @@ def main():
   stocks= manage_stock_list(stock_list)
   player= Portfolio()
   unusual = UnusualEvents()
+  insider = insider()
   start_prices = {}
   for ticker, stock in stocks.items():
     start_prices[ticker] = stock.price
@@ -33,6 +34,14 @@ def main():
     post = unusual.influencer_post_event(stocks)
     if post:
       rumors.append(post["event"])
+    if insider.offer(rumors):
+      ptint("\nAn insider is offering you confidential market information")
+      choice = input ("Would you like to accept or reject the offer?").lower()
+      if choice == "accept":
+        print("You accepted the insider's offer.")
+      else:
+        print("You rejected the insider's offer.")
+        insider.event = None
     print("\nRumors:")
     for rumor in rumors:
       print(rumor.headline)
