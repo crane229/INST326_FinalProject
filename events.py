@@ -89,3 +89,14 @@ class Insider:
             return False
         self.event = random.choice(events)
         return True
+
+    def accept(self):
+        """
+        Determines whether the player gets caught accepting insider information.
+        """
+        if self.event is None:
+            return None
+        if random.random() < self.catch_chance:
+            return False
+        self.catch_chance = min(1.0, self.catch_chance + 0.15)
+        return True
