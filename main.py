@@ -116,6 +116,9 @@ def main():
       
     net_worth = player.analyze_portfolio()
     print(f"Your total portfolio value: ${net_worth:.2f}")
+    if net_worth <= 0:
+      print("\nYour net worth has reached $0, Game Over.")
+      return
   
   buy_and_hold = 0
   
