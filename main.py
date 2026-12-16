@@ -38,7 +38,14 @@ def main():
       ptint("\nAn insider is offering you confidential market information")
       choice = input ("Would you like to accept or reject the offer?").lower()
       if choice == "accept":
-        print("You accepted the insider's offer.")
+        accepted = insider.accept()
+        if accepted:
+          print("You accepted the insider's offer.")
+          print(f"Insider information: {insider.event.headline}")
+        else:
+          ptint("You were caught accepting insider information")
+          print("Game over")
+          return
       else:
         print("You rejected the insider's offer.")
         insider.event = None
