@@ -65,8 +65,8 @@ def update_market(stocks, events, unusual):
     stock.update_price(events)
     
   whale = unusual.whale_behavior(stocks)
-
-if whale:
+  
+  if whale:
   stock = stocks[whale["ticker"]]
   stock.price = max(0.01, stock.price * (1 + whale["percent_change"]))
   stock.price_history.append(stock.price)
