@@ -56,3 +56,18 @@ def filter_stocks(stocks, sector=None, max_price=None, max_volatility=None):
     and (max_volatility is None or stock.volatility <= max_volatility)
   ]
   return filtered_stocks
+
+def update_market(stocks, events, unusual):
+  """
+  Updates stock prices using volatility, market events, and whale activity.
+  """
+  for stock in stocks.values():
+    stock.update_price(events)
+    
+  whale = unusual.whale_behavior(stocks)
+
+if whale:
+  stock = stocks[whale["ticker"]]
+  stock.price = max(0.01, stock.price * (1 + whale["percent_change"]))
+  stock.price_history.append(stock.price)
+return whale
