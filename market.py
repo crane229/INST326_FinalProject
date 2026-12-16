@@ -22,8 +22,9 @@ class Stock:
 
   def update_price(self, events: list[MarketEvent]):
     """
-    Updates the stock prices using random volatility and applicable market events.
-    Author Kaylah Jeter
+    Updates the stock prices using random volatility and applicable market events. Events affecting the stocks sector are added to the 
+    random price change before the new price is calculated. The price is prevented from falling below 0.01, and the updated price is added to
+    the stocks price history.
     """
     change = random.uniform(-self.volatility, self.volatility)
     for event in events:
