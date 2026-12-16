@@ -101,16 +101,16 @@ def main():
         print(f"{stock.ticker}: {quantity} shares")
     else:
       print("You dont own any stocks yet.")
-      print("\nTransaction History:")
-      if player.transaction_history:
-        for transaction in player.transaction_history:
-          print(
-            f"{transaction['action']}"
-            f"{transaction['quantity']} shares of"
-            f"{transaction['ticker']} at"
-            f"${transaction['price']:.2f} per share"
-            f"(Total: ${transaction['total']:.2f})"
-          )
+    print("\nTransaction History:")
+    if player.transaction_history:
+      for transaction in player.transaction_history:
+        print(
+          f"{transaction['action']} "
+          f"{transaction['quantity']} shares of "
+          f"{transaction['ticker']} at "
+          f"${transaction['price']:.2f} per share "
+          f"(Total: ${transaction['total']:.2f})"
+        )
       else:
         print("No transactions yet.")
       
