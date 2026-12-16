@@ -111,8 +111,8 @@ def main():
           f"${transaction['price']:.2f} per share "
           f"(Total: ${transaction['total']:.2f})"
         )
-      else:
-        print("No transactions yet.")
+    else:
+      print("No transactions yet.")
       
     net_worth = player.analyze_portfolio()
     print(f"Your total portfolio value: ${net_worth:.2f}")
