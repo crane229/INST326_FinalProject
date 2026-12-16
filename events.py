@@ -69,3 +69,11 @@ def make_rumor():
     headline = f"{source} (right {reliability:.0%} of the time) says {sector} stocks will {verb} {abs(impact):.0%}"
 
     return MarketEvent(headline, sector, impact, random.random() < reliability)
+
+
+class Insider:
+    """Represents an insider who offers confridential market information."""
+    def__init__(self, offer_chance = 0.20, catch_chance = 0.15):
+        self.offer_chance = offer_chance
+        self.catch_chance = catch_chance
+        self.event = None
