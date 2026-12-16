@@ -55,7 +55,7 @@ class UnusualEvents:
         bullish_post = random.choice([True, False]) 
         magnitude = round(random.uniform(self.influencer_min_impact, self.influencer_max_impact), 4)
         initial_direction = magnitude if bullish_post else -magnitude
-        percent_change = initial_direction if is_true else round(-initial_direction * 0.75, 4)
+        percent_change = initial_direction
         dollar_change = round(stock.price * percent_change, 2)
 
         claim = (
