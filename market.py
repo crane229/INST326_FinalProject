@@ -4,7 +4,6 @@ from events import MarketEvent
 class Stock:
   """
   Represents a stock that can be bought on the market
-  Author Kaykah Jeter
   """
   
   def __init__(self, ticker:str, price:float, volatility, sector:str):
@@ -74,6 +73,7 @@ def filter_stocks(stocks, sector=None, max_price=None, max_volatility=None):
 def update_market(stocks, events, unusual):
   """
   Updates stock prices using volatility, market events, and whale activity.
+  Author Kaylah Jeter
   """
   for stock in stocks.values():
     stock.update_price(events)
