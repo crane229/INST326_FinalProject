@@ -34,7 +34,8 @@ def main():
     post = unusual.influencer_post_event(stocks)
     if post:
       rumors.append(post["event"])
-    if insider.offer(rumors):
+    secret_event = make_rumor()
+    if insider.offer([secret_event]):
       ptint("\nAn insider is offering you confidential market information")
       choice = input ("Would you like to accept or reject the offer?").lower()
       if choice == "accept":
@@ -49,6 +50,10 @@ def main():
       else:
         print("You rejected the insider's offer.")
         insider.event = None
+    rumors.append(secret_event)
+    print("\nRumors:")
+    for rumor in rumors:
+      print(rumor.headlines)
     print("\nRumors:")
     for rumor in rumors:
       print(rumor.headline)
