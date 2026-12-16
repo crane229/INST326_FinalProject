@@ -3,7 +3,7 @@ from events import MarketEvent
 
 
 class UnusualEvents:
-    """Generates unusual market events that affect the state of the stock market."""
+    """Generates unusual market events that affect the state of the stock market. Author Nassim Crawford"""
 
     def __init__(
         self,
@@ -24,7 +24,7 @@ class UnusualEvents:
         self.influencer_max_impact = influencer_max_impact
 
     def whale_behavior(self, stocks):
-        """An investor with major market swinging potential that can make sudden moves."""
+        """An investor with major market swinging potential that can make sudden moves. Author Nassim Crawford"""
         if not stocks or random.random() > self.whale_chance:
             return None
 
@@ -45,7 +45,7 @@ class UnusualEvents:
         }
 
     def influencer_post_event(self, stocks):
-        """A viral post from an influencer that can affect the market."""
+        """A viral post from an influencer that can affect the market. Author Nassim Crawford"""
         if not stocks or random.random() > self.influencer_chance:
             return None
 
