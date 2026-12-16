@@ -40,3 +40,14 @@ def test_buy_stock():
     assert result == True
     assert player.cash == initial_cash - 200.00
     assert player.holdings[stock] == 2
+
+def test_update_stock_price():
+    """
+    Tests that a stock price changes within the correct volatility range.
+    Author Kaylah Jeter
+    """
+    stock = Stock("NVDA", 100.00, 0.10, "Tech")
+    stock.update_price([])
+
+    assert 90.00 <= stock.price <= 110.00
+    assert stock.price_history[-1] == stock.price
