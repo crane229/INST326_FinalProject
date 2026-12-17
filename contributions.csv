@@ -1,0 +1,11 @@
+student_key,student_name,file,function,individual_claim,techniques,algorithm,commits,contribution_mode,notes
+C07-4,Kaylah Jeter,market.py,filter_stocks,1,2,no,dd77ffae38a2b7a75548439ba04a5fc997dac09a,individual,Created a function that lets players narrow down the available stocks based on their preferred criteria
+C07-4,Kaylah Jeter,events.py,insider.accept,2,,no,70cf87a2c770aa8e0fe4d87aa7af28af979e2488,individual,Determines whether the player gets caught accepting insider information
+C07-2,Lavindeep Dhillon,events.py,make_rumor,1,6,no,7700d8a,individual,"Picks a random source and sector to generate a rumor, with an impact and a chance of being true based on the source's reliability."
+C07-2,Lavindeep Dhillon,events.py,MarketEvent.move,2,1,no,7700d8a,individual,"Returns the event's impact, or 60% in the opposite direction if the event is false."
+C07-1,Nassim Crawford,unusual_events.py,whale_behavior,1,,no,cfb507d,individual,"Potentialy implements whale activity that can majorly effect a stock in the market, could happen with every turn"
+C07-1,Nassim Crawford,unusual_events.py,influencer_post_event,1,3,no,cfb507d,individual,"Potentialy implements influencer post that can minorly effect a stock in the market, could be true or false."
+C07-3,Hao Fu,portfolio.py,Portfolio.sell_stock,1,,no,e87b5872a8bb872c08948b7bf46d92f176cba08c,individual,"Implemented stock selling, quantity validation, holdings verification, cash balance updates, and removal of empty positions. Also implemented calculate_profit_loss() to calculate portfolio profit and percentage return."
+C07-3,Hao Fu,main.py,load_stocks,2,4;12,no,53e2d01f87da846da8eb4d62c0772bd8bb9d1e49;e21e5fcc9138b75c2b483d2a0050d419031c6f8a,individual,Loaded external stock data from stocks.json using a with statement and json.load() to create Stock objects.
+C07-5,Suhani Rathi,market.py,update_price,1,8,yes,427cc6fbfa72448cdd141bf7fad61bcd638d533c,individual,Updates price of a stock given the stock's volatility and market events if they effect the stock's sector
+C07-5,Suhani Rathi,portfolio.py,,2,,no,eee0f48eed8f0ce23d727768ed74be84d36027d0,individual,
