@@ -61,7 +61,7 @@ def filter_stocks(stocks, sector=None, max_price=None, max_volatility=None):
   """
   Filters available stocks based on sector, price, and volatility.
   Author Kaylah Jeter
-  Required technique- List comprehension
+  Required technique- Optional Parameters
   """
   filtered_stocks = [
     stock for stock in stocks.values()
