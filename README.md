@@ -7,7 +7,9 @@ As you play the game prices fluctuate based on market volatility and events. Pla
 At the end of the game, the players final portfolio performance is compared to a buy and hold investment strategy to determine whether the player outperformed the market.
 ## Repository File Descriptions
 ### main.py
-Runs the game, manages the ten trading sessions, handles player interaction, and displays the final results.
+Runs the game, loads initial stock data from stocks.json, manages the ten trading sessions, handles player interaction, and displays the final results.
+### stocks.json
+Stores the initial data for all six stocks, including ticker symbols, starting prices, volatility, and sectors. The load_stocks() function in main.py reads this file and creates Stock objects when the game starts.
 ### market.py
 Contains the Stock class and functions for managing stocks, filtering stocks, and updating the market.
 ### portfolio.py
@@ -21,7 +23,7 @@ Contains automated tests for market event, stock purchases, and stock price upda
 ## Requirements and Setup
 This project requires Python 3.13.5 to run.
 The automated tests require pytest 9.1.1
-To start the game, open terminal in the project directory and enter python -m pytest.
+To start the game, open terminal in the project directory and enter python main.py.
 ## How to Play
 The game begins by showing the available stocks and their current prices. The player starts with $10,000 and you can choose to buy, sell, or hold stocks during each trading session.
 When buying or sellin, the player enters the stock ticker and the numbers of shares they want to trade. The game checks whether the transaction can be completed and shows a success or fail message.
@@ -60,9 +62,10 @@ Gameplay: The game consists of ten sessions. Players can buy, sell, or hold stoc
 
 Core Features: The game includes stock purchases and sales, portfolio tracking, changing stock prices, public rumors, insider information, and unusual market events. 
 
-Original Algorith: The stock price update algorithm is located in market.py, in the stocking.update_price method. It uses random price changes and relevant market event to calculate updated stock prices while maintaing a price of 0.01.
+Original Algorithm: The stock price update algorithm is implemented in the Stock.update_price() method in market.py. It calculates a random price change based on the stock's volatility and applies relevant market events using MarketEvent.move(). The updated stock price cannot fall below $0.01 and is recorded in the price history.
+
+Worked Example: If a stock starts at $100, receives a random price change of +2%, and is affected by a true market event with a +5% impact, the updated price is $100 × (1 + 0.02 + 0.05) = $107
 
 Attribution and testing: The groups contribution records are maintained in contributions.csv.
 Automated and manual testing are explained in earlier the earlier testing section.
 
-Known Limitations: The only know limitation is our lack of external data.
