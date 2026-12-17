@@ -25,7 +25,7 @@ This project requires Python 3.13.5 to run.
 The automated tests require pytest 9.1.1
 To start the game, open terminal in the project directory and enter python main.py.
 ## How to Play
-The game begins by showing the available stocks and their current prices. The player starts with $10,000 and you can choose to buy, sell, or hold stocks during each trading session.
+The game begins by asking you if you'd like to filter your stocks by sector, maximum stock prices, and maximum volatility, or not at all. It goes on to show the available stocks and their current prices. The player starts with $10,000 and you can choose to buy, sell, or hold stocks during each trading session.
 When buying or sellin, the player enters the stock ticker and the numbers of shares they want to trade. The game checks whether the transaction can be completed and shows a success or fail message.
 Players recieve public market rumors each trading session. These rumors may be true or false. Players may also be offered insider information, which they can choose to accept or reject. If they were to accept they risk the chance of being caught and immediately losing the game. Unusual market events, such as influencer posts and whale activity can also affect stock prices.
 The games has ten trading sessions. At the end of each session, the players remaining cash, stocks, transaction history, and total portfolio values are shown.
