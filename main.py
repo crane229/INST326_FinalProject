@@ -1,23 +1,44 @@
 import random
+import json
 from market import Stock, manage_stock_list, update_market, filter_stocks
 from portfolio import Portfolio
 from events import make_rumor, Insider
 from unusual_events import UnusualEvents
+
+
+def load_stocks():
+  """
+  Load the initial stock data from stocks.json.
+  Returns: A list of Stock objects
+  Author: Hao Fu
+    Required Techniques:
+    #4 - With statements
+    #12 - JSON operations
+  """
+
+  with open("stocks.json", "r") as file:
+    data = json.load(file)
+
+  stock_list = []
+
+  for item in data:
+    stock = Stock(
+      item["ticker"],
+      item["price"],
+      item["volatility"],
+      item["sector"]
+    )
+    stock_list.append(stock)
+
+  return stock_list
 
 def main():
   """
   Runs the stock market simulation by setting up the game, managing trading sessions, and displaying the final results
   Author Kaylah Jeter and Lavindeep Dhillon
   """
-  stock_list = [
-    Stock("NVDA", 138.40, 0.12, "Tech"),
-    Stock("ORCL", 172.15, 0.06, "Tech"),
-    Stock("MRNA", 41.60, 0.12, "Health"),
-    Stock("EIX", 64.30, 0.04, "Energy"),
-    Stock("HOOD", 47.85, 0.09, "Finance"),
-    Stock("PG", 161.20, 0.03, "Consumer Goods"),
-  ]
-
+  stock_list = load_stocks()
+  
   stocks= manage_stock_list(stock_list)
   player= Portfolio()
   unusual = UnusualEvents()
