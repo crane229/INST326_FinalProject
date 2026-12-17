@@ -23,8 +23,46 @@ This project requires Python 3.13.5 to run.
 The automated tests require pytest 9.1.1
 To start the game, open terminal in the project directory and enter python -m pytest.
 ## How to Play
-The game begins by showing the available stocks and their current prices. The player starts with $10,000 and you can choose to buy, sell, or hold stocks during each tradind session.
+The game begins by showing the available stocks and their current prices. The player starts with $10,000 and you can choose to buy, sell, or hold stocks during each trading session.
 When buying or sellin, the player enters the stock ticker and the numbers of shares they want to trade. The game checks whether the transaction can be completed and shows a success or fail message.
 Players recieve public market rumors each trading session. These rumors may be true or false. Players may also be offered insider information, which they can choose to accept or reject. If they were to accept they risk the chance of being caught and immediately losing the game. Unusual market events, such as influencer posts and whale activity can also affect stock prices.
 The games has ten trading sessions. At the end of each session, the players remaining cash, stocks, transaction history, and total portfolio values are shown.
 At the end of the game the players performance is compared to a buy and hold strategy to determine who recieve the higher amount of money.
+## Testing
+Automated tests are included in test_events.py. The tests use pytest to check important game functions and behaviors.
+
+The tests cover-
+
+Market event creation, attributes, and the reveal method.
+
+Purchasing stocks, including checking the cash decreases and shares are added to the players holdings.
+
+Stock price updates within the expected volatility range.
+
+Stock price behavior at the minimum price boundary of 0.01.
+
+The Manual testing we completed were-
+
+Entering invalid information during gameplay to check whether the game displayed an error message and allowed us to try again with valid inputs
+
+We played through a complete game to check that all ten sessions ran correctly and that the final portfolio results were displayed.
+
+## Annotated Bibliography
+
+## Graded Guide
+Python version: 3.13.5
+
+Dependencies: Pytest 9.1.1 is required for automated tests.
+
+Setup and Launch: Open terminal in the project directory and run the game using python main.py. To run automated tests use python -m pytest.
+
+Gameplay: The game consists of ten sessions. Players can buy, sell, or hold stocks, respond to market events, and monitor theur portfolio. The game ends after the final session or if your caught taking insider info.
+
+Core Features: The game includes stock purchases and sales, portfolio tracking, changing stock prices, public rumors, insider information, and unusual market events. 
+
+Original Algorith: The stock price update algorithm is located in market.py, in the stocking.update_price method. It uses random price changes and relevant market event to calculate updated stock prices while maintaing a price of 0.01.
+
+Attribution and testing: The groups contribution records are maintained in contributions.csv.
+Automated and manual testing are explained in earlier the earlier testing section.
+
+Known Limitations: The only know limitation is our lack of external data.
