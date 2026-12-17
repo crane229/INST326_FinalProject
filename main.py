@@ -30,7 +30,7 @@ def main():
   for session in range(1, 11):
     insider.event = None
     print(f"\nSession {session} of 10")
-
+    print(f"\nYour cash: ${player.cash:.2f}")
     print("\nWould you like to filter available stocks?")
     print("1. No, show all stocks")
     print("2. Filter by sector")
@@ -86,7 +86,6 @@ def main():
     for rumor in rumors:
       print(rumor.headline)
 
-    print(f"\nYour cash: ${player.cash:.2f}")
     while True:
       action = input("\nBuy, sell, or hold? ").lower()
       if action not in ("buy", "sell"):
