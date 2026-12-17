@@ -28,9 +28,7 @@ class Stock:
     Author Suhani Rathi
     """
     change = random.uniform(-self.volatility, self.volatility)
-    for event in events:
-      if event.sector == self.sector:
-        change += event.move()
+    change += sum(event.move() for event in events if event.sector == self.sector)
     self.price = max(0.01, self.price * (1 + change))
     self.price_history.append(self.price)
 
