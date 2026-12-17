@@ -26,6 +26,7 @@ class Stock:
     random price change before the new price is calculated. The price is prevented from falling below 0.01, and the updated price is added to
     the stocks price history.
     Author Suhani Rathi
+    Required technique: generator expression
     """
     change = random.uniform(-self.volatility, self.volatility)
     change += sum(event.move() for event in events if event.sector == self.sector)
