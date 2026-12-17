@@ -1,0 +1,38 @@
+[
+    {
+        "ticker": "NVDA",
+        "price": 138.40,
+        "volatility": 0.12,
+        "sector": "Tech"
+    },
+    {
+        "ticker": "ORCL",
+        "price": 172.15,
+        "volatility": 0.06,
+        "sector": "Tech"
+    },
+    {
+        "ticker": "MRNA",
+        "price": 41.60,
+        "volatility": 0.12,
+        "sector": "Health"
+    },
+    {
+        "ticker": "EIX",
+        "price": 64.30,
+        "volatility": 0.04,
+        "sector": "Energy"
+    },
+    {
+        "ticker": "HOOD",
+        "price": 47.85,
+        "volatility": 0.09,
+        "sector": "Finance"
+    },
+    {
+        "ticker": "PG",
+        "price": 161.20,
+        "volatility": 0.03,
+        "sector": "Consumer Goods"
+    }
+]
