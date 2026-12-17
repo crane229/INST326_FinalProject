@@ -1,5 +1,5 @@
 import random
-from market import Stock, manage_stock_list, update_market
+from market import Stock, manage_stock_list, update_market, filter_stocks
 from portfolio import Portfolio
 from events import make_rumor, Insider
 from unusual_events import UnusualEvents
@@ -31,9 +31,31 @@ def main():
     insider.event = None
     print(f"\nSession {session} of 10")
 
-    print ("\nAvailable stocks:")
-    for ticker, stock in stocks.items():
-      print(f"{ticker}: ${stock.price:.2f}")
+    print("\nWould you like to filter available stocks?")
+    print("1. No, show all stocks")
+    print("2. Filter by sector")
+    print("3. Filter by maximum price")
+    print("4. Filter by maximum volatility")
+
+    filter_choice = input("Choose an option: ")
+    if filter_choice == "1":
+      available_stocks = list(stocks.values())
+    elif filter_choice == "2":
+      sector = input("Enter a sector: ")
+      available_stocks = filter_stocks(stocks, sector=sector)
+    elif filter_choice == "3":
+      max_price = float(input("Enter maximum price: $"))
+      available_stocks = filter_stocks(stocks, max_price=max_price)
+    elif filter_choice == "4":
+      max_volatility = float(input("Enter maximum volatility (example: 0.10): "))
+      available_stocks = filter_stocks(stocks, max_volatility=max_volatility)
+    else:
+      print("Invalid choice. Showing all stocks.")
+      available_stocks = list(stocks.values())
+    print("\nAvailable stocks:")
+    for stock in available_stocks:
+      print(f"{stock.ticker}: ${stock.price:.2f}")
+      
     rumors = [make_rumor(), make_rumor(), make_rumor()]
     post = unusual.influencer_post_event(stocks)
     if post:
@@ -71,7 +93,7 @@ def main():
         break
       ticker = input(f"\nWhich stock would you like to {action}? ").upper()
       
-      if ticker in stocks:
+      if ticker in {stock.ticker for stock in available_stocks}:
         print(f"You selected {ticker} at ${stocks[ticker].price:.2f} per share.")
         try:
           quantity = int(input(f"How many shares would you like to {action}? "))
