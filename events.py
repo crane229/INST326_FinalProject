@@ -56,6 +56,7 @@ class MarketEvent:
         """
         Returns the amount of movement claimed by the event if it is true. 60% of it the other way if false.
         Author Lavindeep Dhillon
+        Technique 1: conditional expression
         """
         return self.impact if self.is_true else -self.impact * 0.6
 
@@ -63,6 +64,7 @@ def make_rumor():
     """
     Generate a rumor about a random sector from a random source.
     Author Lavindeep Dhillon
+    Technique 6: sequence unpacking
     """
     source, reliability, low, high = random.choice(SOURCES)
     sector = random.choice(SECTORS)
