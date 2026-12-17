@@ -25,6 +25,7 @@ class Stock:
     Updates the stock prices using random volatility and applicable market events. Events affecting the stocks sector are added to the 
     random price change before the new price is calculated. The price is prevented from falling below 0.01, and the updated price is added to
     the stocks price history.
+    Author Suhani Rathi
     """
     change = random.uniform(-self.volatility, self.volatility)
     for event in events:
