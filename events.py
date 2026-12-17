@@ -55,12 +55,14 @@ class MarketEvent:
     def move(self):
         """
         Returns the amount of movement claimed by the event if it is true. 60% of it the other way if false.
+        Author Lavindeep Dhillon
         """
         return self.impact if self.is_true else -self.impact * 0.6
 
 def make_rumor():
     """
     Generate a rumor about a random sector from a random source.
+    Author Lavindeep Dhillon
     """
     source, reliability, low, high = random.choice(SOURCES)
     sector = random.choice(SECTORS)
